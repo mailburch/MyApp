@@ -1,0 +1,12 @@
+﻿:root {
+    --brand-1: #0d6efd; /* primary-ish */
+    --brand-2: #111827; /* dark */
+}
+
+.page-hero {
+    border-radius: 1rem;
+}
+
+.page-title {
+    letter-spacing: .5px;
+}
