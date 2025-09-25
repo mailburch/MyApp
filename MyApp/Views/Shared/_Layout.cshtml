@@ -6,13 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - @("Your Project Name")</title>
 
-    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <!-- Site + term styles -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/term.css" asp-append-version="true" />
-
-    <!-- Icons (Font Awesome) -->
     <script src="https://kit.fontawesome.com/674125de1a.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -51,6 +47,10 @@
                                 <i class="fas fa-lock me-1"></i> Privacy
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <!-- fix color here -->
+                            <a class="nav-link text-white" asp-controller="Platforms" asp-action="Index">Platforms</a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -70,9 +70,7 @@
         </div>
     </footer>
 
-    <!-- Scripts at bottom per MVC convention -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/popper.js/dist/umd/popper.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
