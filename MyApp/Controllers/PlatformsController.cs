@@ -1,19 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using MyApp.Data;
 using MyApp.Models;
 
 namespace MyApp.Controllers
 {
     public class PlatformsController : Controller
     {
-        private readonly PlatformContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public PlatformsController(PlatformContext context)
+        public PlatformsController(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -21,9 +17,9 @@ namespace MyApp.Controllers
         // GET: Platforms
         public async Task<IActionResult> Index()
         {
-              return _context.Platforms != null ? 
-                          View(await _context.Platforms.ToListAsync()) :
-                          Problem("Entity set 'PlatformContext.Platforms'  is null.");
+            return _context.Platforms != null ?
+                        View(await _context.Platforms.ToListAsync()) :
+                        Problem("Entity set 'PlatformContext.Platforms'  is null.");
         }
 
         // GET: Platforms/Details/5
@@ -149,14 +145,14 @@ namespace MyApp.Controllers
             {
                 _context.Platforms.Remove(platform);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
         private bool PlatformExists(int id)
         {
-          return (_context.Platforms?.Any(e => e.PlatformId == id)).GetValueOrDefault();
+            return (_context.Platforms?.Any(e => e.PlatformId == id)).GetValueOrDefault();
         }
     }
 }

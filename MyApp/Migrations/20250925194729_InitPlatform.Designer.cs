@@ -4,13 +4,14 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using MyApp.Data;
 using MyApp.Models;
 
 #nullable disable
 
 namespace MyApp.Migrations
 {
-    [DbContext(typeof(PlatformContext))]
+    [DbContext(typeof(ApplicationDbContext))]
     [Migration("20250925194729_InitPlatform")]
     partial class InitPlatform
     {

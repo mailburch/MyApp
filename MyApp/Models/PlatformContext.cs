@@ -1,19 +1,29 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MyApp.Models
 {
-    public class PlatformContext : DbContext
+    public class Platform
     {
-        public PlatformContext(DbContextOptions<PlatformContext> options) : base(options) { }
+        [Key]
+        public int PlatformId { get; set; }
 
-        public DbSet<Platform> Platforms => Set<Platform>();
+        [Required(ErrorMessage = "Platform name is required.")]
+        [StringLength(40, ErrorMessage = "Name cannot exceed {1} characters.")]
+        [RegularExpression("^[a-zA-Z0-9 ]*$", ErrorMessage = "Only letters, numbers, and spaces allowed.")]
+        [Display(Name = "Platform Name")]
+        public string Name { get; set; } = string.Empty;
 
-        protected override void OnModelCreating(ModelBuilder mb)
-        {
-            mb.Entity<Platform>().HasData(
-                new Platform { PlatformId = 1, Name = "NES", Manufacturer = "Nintendo", Year = 1985, Rating = 5 },
-                new Platform { PlatformId = 2, Name = "PlayStation 2", Manufacturer = "Sony", Year = 2000, Rating = 5 }
-            );
-        }
+        [StringLength(40, ErrorMessage = "Manufacturer name must be 40 characters or fewer.")]
+        [Display(Name = "Manufacturer Name")]
+        public string Manufacturer { get; set; } = string.Empty;
+
+        [Range(1970, 2100, ErrorMessage = "Year must be between 1970 and 2100.")]
+        [Display(Name = "Release Year")]
+        public int Year { get; set; }
+
+        [Range(1, 5, ErrorMessage = "Rating must be between 1 and 5.")]
+        [DataType(DataType.Currency)]   // just to demonstrate a DataType annotation, though not essential here
+        [Display(Name = "User Rating")]
+        public int Rating { get; set; }
     }
 }
